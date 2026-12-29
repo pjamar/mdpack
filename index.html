@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.mdpack — Markdown and its assets in one file</title>
+<meta name="description" content="Create a .mdpack file by zipping Markdown pages with their images and other assets. Download a working example.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 6%;max-width:1250px;background:#faf8ef;color:#172f2e;font:1.07rem/1.6 system-ui,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap;padding:1.4rem 0;font-size:.95rem}
+header{border-bottom:1px solid}
+a{color:inherit;text-underline-offset:.24em}
+a:hover{color:#aa3716}
+code,pre,strong{font-family:ui-monospace,monospace}
+strong{font-size:1.25rem}
+section,ol{display:grid;gap:3rem;padding:clamp(3rem,8vw,7rem) 0}
+section{grid-template-columns:1.3fr 1fr;align-items:center}
+h1{font-size:clamp(3rem,7.6vw,6.6rem);letter-spacing:-.08em;line-height:1;margin:0}
+span{color:#ed582e}
+p{max-width:42ch;margin:1.6rem 0;font-size:1.22rem}
+.button{display:inline-block;background:#163e3a;color:white;padding:.8em 1.25em;border-radius:.45em;font-weight:600;text-decoration:none}
+.button:hover{background:#245c55;color:white}
+figure{margin:1rem 5px 0 0;background:#ff794b;padding:1.4rem;border:2px solid;border-radius:0 1rem 1rem 1rem;box-shadow:5px 5px;position:relative}
+figure:before{content:"";position:absolute;bottom:100%;left:-2px;background:inherit;width:44%;height:1.4rem;border:2px solid;border-bottom:0;border-radius:1rem 1.5rem 0 0}
+pre{background:#fffdf6;border:2px solid;border-radius:.5rem;padding:1.3em;font-size:clamp(.85rem,1.55vw,1.15rem);line-height:2;margin:1rem 0 0}
+ol{border-block:1px solid;grid-template-columns:repeat(3,1fr);margin:0;padding:3rem 0;list-style:none;counter-reset:item}
+li:before{counter-increment:item;content:"0" counter(item);font:bold 1rem monospace;color:#ab3715}
+h2{font-size:1.25rem;margin:.5rem 0}
+@media(max-width:800px){section,ol{grid-template-columns:100%;gap:2rem}figure{margin-top:2rem;padding:1rem}pre{padding:.8rem}h1{font-size:12vw}}
+</style>
+<header><strong><span>.</span>mdpack</strong><a href="https://github.com/pjamar/mdpack">GitHub ↗</a></header>
+<main>
+<section>
+<div>
+<h1>Markdown,<br>packed<span>.</span></h1>
+<p>A <code>.mdpack</code> file is a ZIP archive that keeps one or more Markdown pages together with their images and other assets.</p>
+<a class="button" href="field-notes.mdpack" download>Download the example ↓</a>
+</div>
+<figure>
+<figcaption><strong>field-notes.mdpack</strong></figcaption>
+<pre>├── coast.md
+├── <b>index.md</b>  ← opens first
+└── assets/
+    └── sunset.svg</pre>
+</figure>
+</section>
+<ol aria-label="How to create a .mdpack file">
+<li><h2>Choose a start page</h2>Put your <code>.md</code> files at the root of the archive. Readers open <code>index.md</code> first. If it’s missing, they open the first Markdown file in sorted order.</li>
+<li><h2>Link your files</h2>Use relative paths to connect pages and embed images. In the example, <code>index.md</code> links to <code>coast.md</code> and displays <code>assets/sunset.svg</code>.</li>
+<li><h2>Zip and rename</h2>Zip the contents of the folder, leaving out the enclosing folder itself. Change the file extension from <code>.zip</code> to <code>.mdpack</code>.</li>
+</ol>
+</main>
+<footer><div>Thanks to <a href="https://freedns.afraid.org/">FreeDNS</a> for the free domain.</div></footer>
+</html>
